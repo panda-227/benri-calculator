@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>冷蔵庫の買い替えは何年で元が取れる？ 費用比較・無料計算</title>
+<meta name="description" content="冷蔵庫の年間消費電力量から、電気代の差と、本体・配送・処分費込みで元が取れる年数を試算。使い続ける場合と、別機種を買う場合の両方を比べられます。">
+<link rel="canonical" href="https://benri-calculator.pages.dev/fridge-replacement">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f7fa;color:#172c3e;font:16px/1.75 system-ui,sans-serif}main{max-width:47rem;margin:auto;padding:1rem}h1,h2,h3{line-height:1.35}a{color:#155779}form,section{background:#fff;margin:1rem 0;padding:clamp(1rem,3vw,1.5rem);border:1px solid #d6e2ea;border-radius:14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}label{display:block;margin:.45rem 0}input{display:block;width:100%;min-height:44px;padding:.5rem;border-radius:6px;border:1px solid #668093;font:inherit}.note{color:#40596b}button{min-height:48px;padding:.5rem 1.2rem;background:#075a67;color:white;border:0;border-radius:8px;font:inherit;font-weight:bold}output{display:block;white-space:pre-line;font-weight:bold}footer{padding-bottom:1rem}@media(max-width:540px){.grid{grid-template-columns:1fr;gap:0}}
+</style></head><body><main>
+<nav aria-label="サイト内"><a href="/">暮らしの計算ツール</a></nav>
+<h1>冷蔵庫の買い替えは何年で元が取れる？</h1>
+<p>電気代が年6,200円下がっても、本体・配送・処分に計66,000円かかるなら、電気代だけで元を取るには約10.6年かかります。実際の候補ではどうなるか、カタログの<strong>年間消費電力量（kWh/年）</strong>で比べてみましょう。</p>
+<form id="fridge">
+<h2>購入費込みで試算する</h2>
+<div class="grid">
+<label>比較元の年間消費電力量（kWh/年）<input id="oldK" type="number" min="0" max="10000" step="any" required inputmode="decimal" value="450"></label>
+<label>買い替え候補の年間消費電力量（kWh/年）<input id="newK" type="number" min="0" max="10000" step="any" required inputmode="decimal" value="250"></label>
+<label>電気料金単価（円/kWh）<input id="rate" type="number" min="0" max="1000" step="any" required inputmode="decimal" value="31"></label>
+<label>比較する期間（年）<input id="years" type="number" min="1" max="30" step="1" required inputmode="numeric" value="5"></label>
+<label>買い替え候補の本体価格（円）<input id="purchase" type="number" min="0" max="10000000" step="1" required inputmode="numeric" value="60000"></label>
+<label>買い替え候補の配送・設置費（円）<input id="delivery" type="number" min="0" max="10000000" step="1" required inputmode="numeric" value="2000"></label>
+<label>買い替え候補の処分費・収集運搬費（円）<input id="recycle" type="number" min="0" max="10000000" step="1" required inputmode="numeric" value="4000"></label>
+<label>比較元の初期費用の合計（円）<input id="alternative" type="number" min="0" max="10000000" step="1" required inputmode="numeric" value="0" aria-describedby="alternative-hint"></label>
+</div>
+<p class="note" id="alternative-hint">今の冷蔵庫を使い続けるなら「比較元の初期費用」は基本的に0円。すでに買い替えが必要で別の機種と比べるなら、比較元にも本体・配送・処分費の合計を入れます。初期値はすべて計算例です。</p>
+<button type="submit">費用を比べる</button>
+<noscript><p>JavaScriptが無効の場合は、下の計算式をご利用ください。</p></noscript>
+</form>
+<section aria-labelledby="result-title"><h2 id="result-title">比較結果</h2><output id="result" aria-live="polite"></output></section>
+<section><h2>数字はどこで確認する？</h2>
+<ol><li><strong>消費電力量</strong>：メーカーの仕様表や省エネラベルの「kWh/年」を確認。定格消費電力の「W」とは別の数字です。冷蔵庫は運転状況で電力が変わるため、Wに24時間を掛ける方法は避けます。</li><li><strong>電気料金の単価</strong>：契約の料金表や明細で、使用量に応じて変わる部分の目安を確認します。時間帯別や段階制の料金は、普段の使い方に合う値で試算してください。</li><li><strong>処分費</strong>：見積もりでリサイクル料金と収集運搬料金を確認します。配送・設置・処分がセット料金の場合、二重に足さないようにします。</li></ol>
+<p>参考：<a href="https://www.enecho.meti.go.jp/category/saving_and_new/saving/enterprise/retail/touitsu_shoenelabel/">資源エネルギー庁：統一省エネラベル</a>／<a href="https://www.env.go.jp/recycle/kaden/gaiyo.html">環境省：家電リサイクル法の概要</a></p>
+</section>
+<section><h2>結果の見方</h2>
+<p>年間電気代は「年間消費電力量 × 電気料金単価」。元が取れる年数は「買い替え候補の追加初期費用 ÷ 年間の節約額」です。すでに買い替えが必要な場合は、候補の本体代を丸ごと回収する計算ではなく、もう一方の機種より余分に払う金額を使います。</p>
+<p>たとえば初期費用55,000円の別機種と比べる場合、66,000円の候補との差は11,000円です。節約額が年6,200円なら、追加で払った分を取り戻す目安は約1.8年になります。</p>
+<p>本試算では、電気単価と使用条件が一定であると仮定し、基本料金、修理、補助金、下取り、将来の故障・再購入を含みません。実際の電気代は設置場所や開閉頻度などにより変わります。</p></section>
+<footer><a href="/appliance-compare">ほかの家電の電気代を比較</a>　<a href="/privacy">プライバシーポリシー</a></footer>
+<script>
+function fridge(oldK,newK,rate,purchase,delivery,recycle,alternative,years){
+ const annualOld=oldK*rate,annualNew=newK*rate, annualSaving=annualOld-annualNew;
+ const extra=purchase+delivery+recycle-alternative;
+ return {annualOld,annualNew,annualSaving,extra,benefit:annualSaving*years-extra,breakeven:extra>0&&annualSaving>0?extra/annualSaving:null};
+}
+const ids=['oldK','newK','rate','purchase','delivery','recycle','alternative','years'];
+const form=document.getElementById('fridge'), output=document.getElementById('result');
+const yen=new Intl.NumberFormat('ja-JP',{maximumFractionDigits:0}), yr=new Intl.NumberFormat('ja-JP',{maximumFractionDigits:1});
+function render(){
+ const values=ids.map(id=>document.getElementById(id).valueAsNumber);
+ const years=values[7], r=fridge(...values);
+ const f=x=>yen.format(Math.abs(x))+'円';
+ const annual=r.annualSaving>0?'候補のほうが約'+f(r.annualSaving)+'安い':r.annualSaving<0?'候補のほうが約'+f(r.annualSaving)+'高い':'同じ';
+ const over=r.benefit>0?'候補のほうが約'+f(r.benefit)+'安い':r.benefit<0?'候補のほうが約'+f(r.benefit)+'高い':'同じ';
+ const back=r.extra<=0?'候補に追加の初期費用はかかりません。':r.breakeven===null?'この条件では、電気代の差で追加初期費用を回収できません。':r.breakeven>100?'回収の目安：100年超（長期の概算）':r.breakeven<0.1?'回収の目安：0.1年未満':'回収の目安：約'+yr.format(r.breakeven)+'年';
+ output.textContent='年間電気代：比較元 約'+f(r.annualOld)+' ／ 候補 約'+f(r.annualNew)+'\n年間の差：'+annual+'\n'+years+'年間の合計費用：'+over+'\n'+back;
+}
+form.addEventListener('submit',e=>{e.preventDefault();render()});
+render();
+</script>
+</main></body></html>
