@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>家電の電気代比較・買い替え計算｜暮らしの計算ツール</title>
+<meta name="description" content="2台の家電の電気代・購入費を比較し、年間の差額と買い替え費用を回収する目安を計算します。">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f7fa;color:#172c3e;font:16px/1.65 system-ui,sans-serif}main{max-width:49rem;margin:auto;padding:1rem}a{color:#14587d}h1{line-height:1.28}h2{line-height:1.4}form,article,.result{background:#fff;padding:clamp(1rem,3vw,1.5rem);border-radius:14px;margin:1rem 0;border:1px solid #d6e2ea}.grid{display:grid;gap:1rem;grid-template-columns:repeat(2,minmax(0,1fr))}label{display:block;margin:.5rem 0}input{display:block;width:100%;min-height:44px;padding:.5rem;border:1px solid #668093;border-radius:6px;font:inherit}fieldset{margin:0;padding:.75rem;border:1px solid #abc0cc;border-radius:8px;min-width:0}button{min-height:48px;padding:.6rem 1.2rem;background:#075a67;color:white;border:0;border-radius:8px;font:inherit;font-weight:bold}output{font-weight:bold;display:block}.note{color:#40596b}footer{padding-bottom:1.5rem}@media(max-width:520px){.grid{grid-template-columns:1fr}}
+</style></head><body><main>
+<nav aria-label="サイト内"><a href="./">電気代計算ツールに戻る</a></nav>
+<h1>家電の電気代を比較</h1>
+<p>今ある家電と買い替え候補、または購入前の2機種を比較できます。年間の電気代の差と、購入費の差を電気代で取り戻すまでの目安がわかります。</p>
+<form id="compare">
+<div class="grid">
+<fieldset><legend>A：今の家電・候補A</legend>
+<label>消費電力（W）<input id="aW" type="number" min="0" max="100000" step="any" required value="100"></label>
+<label>購入費（円）<input id="aPrice" type="number" min="0" max="100000000" step="1" required value="0"></label></fieldset>
+<fieldset><legend>B：買い替え先・候補B</legend>
+<label>消費電力（W）<input id="bW" type="number" min="0" max="100000" step="any" required value="50"></label>
+<label>購入費（円）<input id="bPrice" type="number" min="0" max="100000000" step="1" required value="10000"></label></fieldset>
+</div>
+<p class="note">すでに持っている家電を使い続ける場合は、今後の購入費を0円にしてください。2機種をこれから買う場合は、両方の価格を入れます。</p>
+<div class="grid">
+<label>1日の使用時間（時間）<input id="hours" type="number" min="0" max="24" step="any" required value="8"></label>
+<label>年間の使用日数（日）<input id="days" type="number" min="0" max="366" step="1" required value="365"></label>
+<label>電気料金単価（円/kWh）<input id="rate" type="number" min="0" max="10000" step="any" required value="31"></label>
+</div>
+<p class="note">31円は計算例です。ご契約の料金単価に変更してください。</p>
+<button type="submit">比較する</button>
+</form>
+<section class="result" aria-labelledby="results"><h2 id="results">比較結果</h2><output id="out" aria-live="polite"></output></section>
+<article><h2>計算例：100Wから50Wへ</h2>
+<p>毎日8時間、年365日、1kWhあたり31円で使うと、Aの年間電気代は9,052円、Bは4,526円です。差は年間4,526円。買い替えに1万円かかるなら、電気代だけで元が取れるまで約2.2年です。</p>
+<h2>計算方法と注意点</h2>
+<p>年間電気代＝消費電力（W）÷1,000×1日の使用時間×年間の使用日数×電気料金単価。回収年数＝追加でかかる購入費÷年間の節約額です。AとBの使用時間は同じものとして計算します。</p>
+<p>基本料金、処分費、修理費、売却代金、将来の電気料金の変動は含みません。エアコンや冷蔵庫など消費電力が変動する家電では、表示の最大W数で見積もると実際とずれることがあります。機種ごとの「年間消費電力量（kWh/年）」が両方わかるなら、その差に電気料金単価を掛けるほうが比較に適しています。</p></article>
+<footer><a href="./privacy.html">プライバシーポリシー</a></footer>
+<script>
+function compare(aW,bW,aPrice,bPrice,hours,days,rate){
+  const factor=hours*days*rate/1000;
+  const a=aW*factor,b=bW*factor,diff=(aW-bW)*factor,extra=bPrice-aPrice;
+  return {a,b,diff,extra,years:diff>0&&extra>0?extra/diff:null};
+}
+const yen=new Intl.NumberFormat('ja-JP',{maximumFractionDigits:2});
+const year=new Intl.NumberFormat('ja-JP',{maximumFractionDigits:1});
+const ids=['aW','bW','aPrice','bPrice','hours','days','rate'];
+const form=document.getElementById('compare'),out=document.getElementById('out');
+function render(){
+  const r=compare(...ids.map(id=>document.getElementById(id).valueAsNumber));
+  const summary=r.diff===0?'年間電気代は同じです。':'年間では'+(r.diff>0?'B':'A')+'が約'+yen.format(Math.abs(r.diff))+'円安くなります。';
+  const payback=r.years!==null?' Bの追加購入費の回収目安は'+(r.years<0.05?'0.05年未満':r.years>1000?'1,000年超':'約'+year.format(r.years)+'年')+'です。':r.extra<=0?' BにはAより高い購入費はかかりません。':' Bの追加購入費は電気代の差では回収できません。';
+  out.textContent='年間の電気代：A 約'+yen.format(r.a)+'円、B 約'+yen.format(r.b)+'円。 '+summary+payback;
+}
+form.addEventListener('submit',e=>{e.preventDefault();render();});
+render();
+</script></main></body></html>
